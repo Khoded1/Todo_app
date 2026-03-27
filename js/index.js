@@ -42,6 +42,7 @@ function renderTodoList() {
                 <img src="images/icon-cross.svg" alt="Delete" />
             </button>
         `;
+		addDragAndDrop(li, todo.id);
 		todoListContainer.appendChild(li);
 	});
 	updateTodoCount();
@@ -113,3 +114,30 @@ clearCompletedBtn.addEventListener('click', function () {
 	todoItems = todoItems.filter(todo => !todo.completed);
 	renderTodoList();
 });
+
+function addDragAndDrop(element) {
+	element.setAttribute('draggable', 'true');
+	element.addEventListener('dragstart', dragStart);
+	element.addEventListener('dragover', dragOver);
+	element.addEventListener('drop', drop);
+}
+let draggedItem = null;
+function dragStart(e) {
+	draggedItem = this;
+	e.dataTransfer.effectAllowed = 'move';
+}
+function dragOver(e) {
+	e.preventDefault();
+	e.dataTransfer.dropEffect = 'move';
+}
+function drop(e) {
+	e.preventDefault();
+	if (draggedItem !== this) {
+		const draggedIndex = Array.from(todoListContainer.children).indexOf(
+			draggedItem,
+		);
+		const targetIndex = Array.from(todoListContainer.children).indexOf(this);
+		todoItems.splice(targetIndex, 0, todoItems.splice(draggedIndex, 1)[0]);
+		renderTodoList();
+	}
+}
