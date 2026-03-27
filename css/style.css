@@ -108,7 +108,7 @@ section {
 	border: none;
 }
 .todo_list_container input:checked + .checkmark::after {
-	content: '*';
+	content: url('../images/icon-check.svg');
 	position: absolute;
 	color: white;
 	font-size: 12px;
@@ -128,9 +128,7 @@ section {
 	justify-content: space-between;
 	padding: 10px;
 }
-.filter-btn:active {
-	/* background: var(--main-primary-blue); */
-	/* color: white; */
+.filter-btn.active {
 	color: var(--main-primary-blue);
 }
 .btn {

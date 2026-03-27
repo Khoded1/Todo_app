@@ -5,7 +5,15 @@ const todoCount = document.querySelector('.todo_count');
 const filterBtns = document.querySelectorAll('.filter-btn');
 const clearCompletedBtn = document.querySelector('.clear-completed');
 
-let todoItems = [];
+let todoItems = [
+	{ id: 1, text: 'Complete online JavaScript course', completed: true },
+	{ id: 2, text: 'Jog around the park 3x', completed: false },
+	{ id: 3, text: '10 minutes meditation', completed: false },
+	{ id: 4, text: 'Read for 1 hour', completed: false },
+	{ id: 5, text: 'Pick up groceries', completed: false },
+	{ id: 6, text: 'Complete Todo App on Frontend Mentor', completed: false },
+];
+renderTodoList();
 
 input.addEventListener('keydown', function (e) {
 	if (e.key === 'Enter' && input.value.trim() !== '') {
@@ -27,8 +35,8 @@ function renderTodoList() {
 		li.innerHTML = `
             <label class="todo-item">
                 <input type="checkbox" ${todo.completed ? 'checked' : ''} data-id="${todo.id}" />
-                <span class="checkmark"></span>
-                <span class="text">${todo.text}</span>
+                <span class="checkmark ${todo.completed ? 'completed' : ''}"></span>
+                <span class="text ${todo.completed ? 'completed' : ''}">${todo.text}</span>
             </label>
             <button class="btn delete-btn" data-id="${todo.id}">
                 <img src="images/icon-cross.svg" alt="Delete" />
@@ -68,6 +76,8 @@ function attachEventListeners() {
 }
 filterBtns.forEach(btn => {
 	btn.addEventListener('click', function () {
+		filterBtns.forEach(b => b.classList.remove('active'));
+		this.classList.add('active');
 		const filter = this.textContent;
 		let filteredTodos = [];
 		if (filter === 'All') {
@@ -86,8 +96,8 @@ filterBtns.forEach(btn => {
 			li.innerHTML = `
             <label class="todo-item">
                 <input type="checkbox" ${todo.completed ? 'checked' : ''} data-id="${todo.id}" />
-                <span class="checkmark"></span>
-                <span class="text">${todo.text}</span>
+                <span class="checkmark ${todo.completed ? 'completed' : ''}"></span>
+                <span class="text ${todo.completed ? 'completed' : ''}">${todo.text}</span>
             </label>
             <button class="btn delete-btn" data-id="${todo.id}">
                 <img src="images/icon-cross.svg" alt="Delete" />
