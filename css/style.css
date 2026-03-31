@@ -41,8 +41,20 @@ section {
 	color: hsl(0, 0%, 98%);
 	text-transform: uppercase;
 }
-.todo_input {
-	margin-bottom: 2rem;
+.todo_input_con {
+	display: flex;
+	flex-direction: space-between;
+	margin-bottom: 2.5rem;
+	gap: 1rem;
+}
+.btn_add_to_list {
+	background-color: var(--main-primary-blue);
+	border: none;
+	border-radius: 5px;
+	padding: 5px;
+	width: 20%;
+	cursor: pointer;
+	color: var(--light-gray-50);
 }
 .todo_container {
 	display: flex;
@@ -61,7 +73,7 @@ section {
 }
 .todo_input {
 	padding: 18px;
-	width: 100%;
+	width: 80%;
 	border: none;
 	border-radius: 5px;
 	outline: none;

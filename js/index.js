@@ -1,17 +1,18 @@
 const input = document.querySelector('.todo_input'),
 	todoListContainer = document.querySelector('.todo_list_container');
+const AddToListBtn = document.querySelector('.btn_add_to_list');
 const btnRemove = document.querySelectorAll('.delete-btn');
 const todoCount = document.querySelector('.todo_count');
 const filterBtns = document.querySelectorAll('.filter-btn');
 const clearCompletedBtn = document.querySelector('.clear-completed');
 
 let todoItems = [
-	{ id: 1, text: 'Complete online JavaScript course', completed: true },
-	{ id: 2, text: 'Jog around the park 3x', completed: false },
-	{ id: 3, text: '10 minutes meditation', completed: false },
-	{ id: 4, text: 'Read for 1 hour', completed: false },
-	{ id: 5, text: 'Pick up groceries', completed: false },
-	{ id: 6, text: 'Complete Todo App on Frontend Mentor', completed: false },
+	// { id: 1, text: 'Complete online JavaScript course', completed: true },
+	// { id: 2, text: 'Jog around the park 3x', completed: false },
+	// { id: 3, text: '10 minutes meditation', completed: false },
+	// { id: 4, text: 'Read for 1 hour', completed: false },
+	// { id: 5, text: 'Pick up groceries', completed: false },
+	// { id: 6, text: 'Complete Todo App on Frontend Mentor', completed: false },
 ];
 renderTodoList();
 
